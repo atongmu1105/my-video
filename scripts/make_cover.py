@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FONTS = os.path.join(ROOT, "assets", "fonts")
 BASE = os.path.join(HERE, "cover_base.jpg")
-OUT_DIR = os.path.dirname(ROOT)
+OUT_DIR = os.path.dirname(os.path.dirname(ROOT))
 
 QUESTION = "--question" in sys.argv
 

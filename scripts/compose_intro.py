@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
-"""把 D 版封面作为电影片头叠进用户字幕版《蝉不知雪》MV。
+"""把 D 版封面（或疑问句钩子版）作为电影片头叠进用户字幕版《蝉不知雪》MV。
 
-方案：封面图作为前 2.8s 叠加层，停留后淡出露出正片首帧；
+用法：
+    python compose_intro.py             # D 版纯封面片头（默认）
+    python compose_intro.py --question  # D 版 + 底部「他到底回没回头？」疑问句钩子
+
+方案：封面图作为开头叠加层，停留后淡出露出正片首帧；
 音频完全沿用字幕版原曲（copy），字幕与唱句零错位，总时长不变。
 """
 import os
@@ -10,9 +14,15 @@ import sys
 
 FF = r"C:\Users\Administrator.DESKTOP-DNNLAR2\.workbuddy\binaries\python\versions\3.13.12\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe"
 ROOT = "D:/新建文件夹/2026-12-26-11-46-05"
-SUB_VIDEO = os.path.join(ROOT, "12月26日.mp4")          # 用户自己加字幕的版本
-COVER = os.path.join(ROOT, "蝉不知雪_封面_设计版.jpg")   # D 版封面定稿
-OUT = os.path.join(ROOT, "蝉不知雪_MV_竖版_片头字幕版.mp4")
+SUB_VIDEO = os.path.join(ROOT, "12月26日.mp4")   # 用户自己加字幕的版本
+
+QUESTION = "--question" in sys.argv
+if QUESTION:
+    COVER = os.path.join(ROOT, "蝉不知雪_封面_疑问句版.jpg")
+    OUT = os.path.join(ROOT, "蝉不知雪_MV_竖版_片头疑问句版.mp4")
+else:
+    COVER = os.path.join(ROOT, "蝉不知雪_封面_设计版.jpg")
+    OUT = os.path.join(ROOT, "蝉不知雪_MV_竖版_片头字幕版.mp4")
 
 # 片头时长与淡出参数
 INTRO = 1.6       # 封面覆盖总时长（秒），需在第一句手写字幕出现前淡尽

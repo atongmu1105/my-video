@@ -93,7 +93,8 @@
 
 ## 四、下次怎么用（写进一键启动提示词）
 
-- 说「以后 MV 参考这些参考片 / 要有故事情节和人物对白」时，直接读本文件 + `keyframes/`。
+- 说「以后 MV 参考这些参考片 / 要有故事情节和人物对白」时，直接读本文件 + `keyframes/`，**并调用 GitHub 私有库 `atongmu1105/workbuddy-skills` 的 7 个 AI 剧 skill 链路**（`script-creation` → `script-doctor` → `dialogue-expert` → `ai-video-storyboard` → `project-asset-library` → `seedance2-adapter` → `post-music-sound-design`），详见 `docs/MV制作_一键启动提示词.md`「人物对白 / 故事型 MV」专节。先出台词+分镜文本小样确认，再生成画面，不浪费积分。
+- **真人物对白 + 口型**走 `seedance2-adapter` 的 Seedance 2.0 / 即梦音画同出链路（开启生成同步音频、台词与语气字段写口型要求）；智谱 `cogvideox-flash` 只出画面无音频，若沿用智谱则对白靠后期配音+字幕+正反打切换。别再把「人物对白」答成「做不到/只能配音」。
 - 故事型 MV 默认：现代都市、同一对男女贯穿、旁白钩子推动故事、片尾黑底大字呼应、不烧歌词字幕（用户自对）、角标「阿童木木 · 原创音乐」、AI生成水印可接受。
 - 画面必须清晰正常、无古装无雪景（除用户另行指定）、不使用早期弃用的 8802/5894 参考图。
 - **出片通道（以《如何说夜色》实测为准）**：图生视频主通道 = 智谱 `cogvideox-flash`，48 秒/镜、可一次连跑多镜（实测一次 8 镜全出）、1024×1792 高清、带「AI生成」水印（用户接受）；脚本见项目 `.mv_chanyuexue/yese/zhipu_i2v.py`。Agnes 免费无水印但易卡 503 队列满，仅作备选。旧文档中「智谱视频模型未开通/图生视频走 Agnes」为过时结论，已作废。
